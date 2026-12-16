@@ -129,6 +129,55 @@
     function cat(c, el) { curCat = c; document.querySelectorAll('.pill').forEach(p => p.classList.remove('active')); el.classList.add('active'); render(); }
     function flt() { if (document.getElementById('home').style.display === 'none') goHome(); else render(); }
     render();
+  <script>
+    const GRADIENTS = [
+      'linear-gradient(135deg,#4c1d95,#1e1b4b)',
+      'linear-gradient(135deg,#164e63,#1e1b4b)',
+      'linear-gradient(135deg,#701a75,#2e1065)',
+      'linear-gradient(135deg,#881337,#311042)',
+      'linear-gradient(135deg,#4338ca,#1e1b4b)',
+      'linear-gradient(135deg,#5b21b6,#0f172a)'
+    ];
+    let GAMES = [];
+    let curCat = 'all', curId = '', liked = JSON.parse(localStorage.getItem('nx_liked') || '[]');
+
+    async function loadAllGames() {
+      const res = await fetch('https://github.com');
+      const items = await res.json();
+      GAMES = items.filter(x => x.type === 'dir').map((folder, i) => {
+        const cleanTitle = folder.name.replace(/-/g, ' ').replace(/\b\w/g, l => l.toUpperCase());
+        return {
+          id: folder.name,
+          title: cleanTitle,
+          desc: 'Instant Play • WebGL/HTML5',
+          c: i % 3 === 0 ? 'action' : (i % 3 === 1 ? 'arcade' : 'sports'),
+          icon: '🎮 ' + cleanTitle.slice(0, 3).toUpperCase(),
+          bg: GRADIENTS[i % GRADIENTS.length],
+          url: `selenite/${folder.name}/`
+        };
+      });
+      render();
+    }
+
+    function cardHTML(g) { return `<div class="card" onclick="play('${g.id}')"><button type="button" class="like ${liked.includes(g.id)?'on':''}" onclick="likeBtn(event,'${g.id}')">♥</button><div class="thumb" style="background:${g.bg}">${g.icon}<span class="tag">${g.c}</span></div><div class="info"><h3>${g.title}</h3><p>${g.desc}</p></div></div>`; }
+    function render() {
+      const s = q.value.toLowerCase();
+      document.getElementById('grid').innerHTML = GAMES.filter(g => g.title.toLowerCase().includes(s) && (curCat === 'all' || (curCat === 'liked' ? liked.includes(g.id) : g.c === curCat))).map(cardHTML).join('');
+      const b = document.getElementById('p-like');
+      if (b && curId) { b.classList.toggle('liked', liked.includes(curId)); b.textContent = liked.includes(curId) ? '♥ Liked' : '♡ Like'; }
+    }
+    function toggleLike(id) { liked = liked.includes(id) ? liked.filter(x => x !== id) : [...liked, id]; localStorage.setItem('nx_liked', JSON.stringify(liked)); render(); if (curId) renderRecs(); }
+    function likeBtn(e, id) { e.stopPropagation(); toggleLike(id); }
+    function renderRecs() {
+      const g = GAMES.find(x => x.id === curId);
+      const list = [...GAMES.filter(x => x.id !== curId && x.c === g.c), ...GAMES.filter(x => x.id !== curId && x.c !== g.c)].slice(0, 4);
+      document.getElementById('rec-grid').innerHTML = list.map(cardHTML).join('');
+    }
+    function play(id) { const g = GAMES.find(x => x.id === id); curId = id; document.getElementById('t').textContent = g.title; f.src = g.url; document.getElementById('home').style.display = 'none'; document.getElementById('player').style.display = 'flex'; render(); renderRecs(); window.scrollTo(0,0); }
+    function goHome() { f.src = ''; curId = ''; document.body.classList.remove('dim'); document.getElementById('player').style.display = 'none'; document.getElementById('home').style.display = 'block'; render(); }
+    function cat(c, el) { curCat = c; document.querySelectorAll('.pill').forEach(p => p.classList.remove('active')); el.classList.add('active'); render(); }
+    function flt() { if (document.getElementById('home').style.display === 'none') goHome(); else render(); }
+    loadAllGames();
   </script>
 </body>
 </html>
