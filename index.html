@@ -98,38 +98,7 @@
       </div>
     </div>
   </div>
-  <script>
-    const GAMES = [
-      { id: '1v1', title: '1v1.LOL', desc: 'Build & Shoot Arena', c: 'action', icon: '🎯 1V1', bg: 'linear-gradient(135deg,#4c1d95,#1e1b4b)', url: 'selenite/1v1lol/' },
-      { id: '2048', title: '2048', desc: 'Number Merge Puzzle', c: 'arcade', icon: '🔢 2048', bg: 'linear-gradient(135deg,#164e63,#1e1b4b)', url: 'selenite/2048/' },
-      { id: 'adofai', title: 'ADOFAI', desc: 'Rhythm Orbit Challenge', c: 'arcade', icon: '🔥❄️', bg: 'linear-gradient(135deg,#701a75,#2e1065)', url: 'selenite/adofai/' },
-      { id: 'among', title: 'Among Us', desc: 'Space Crew Deduction', c: 'arcade', icon: '🚀 AU', bg: 'linear-gradient(135deg,#881337,#311042)', url: 'selenite/amongus/' },
-      { id: 'soccer', title: '1 on 1 Soccer', desc: 'Head-to-Head Pitch', c: 'sports', icon: '⚽ 1V1', bg: 'linear-gradient(135deg,#4338ca,#1e1b4b)', url: 'selenite/1on1soccer/' },
-      { id: 'war', title: 'Age of War', desc: 'Evolve & Conquer', c: 'action', icon: '⚔️ AOW', bg: 'linear-gradient(135deg,#5b21b6,#0f172a)', url: 'selenite/ageofwar/' },
-      { id: 'rl', title: '2D Rocket League', desc: 'Car Soccer Turbo', c: 'sports', icon: '🏎️ RL', bg: 'linear-gradient(135deg,#1d4ed8,#172554)', url: 'selenite/2drocketleague/' },
-      { id: 'dark', title: 'A Dark Room', desc: 'Minimalist Text RPG', c: 'arcade', icon: '🕯️ ADR', bg: 'linear-gradient(135deg,#3730a3,#09090b)', url: 'selenite/adarkroom/' }
-    ];
-    let curCat = 'all', curId = '', liked = JSON.parse(localStorage.getItem('nx_liked') || '[]');
-    function cardHTML(g) { return `<div class="card" onclick="play('${g.id}')"><button type="button" class="like ${liked.includes(g.id)?'on':''}" onclick="likeBtn(event,'${g.id}')">♥</button><div class="thumb" style="background:${g.bg}">${g.icon}<span class="tag">${g.c}</span></div><div class="info"><h3>${g.title}</h3><p>${g.desc}</p></div></div>`; }
-    function render() {
-      const s = q.value.toLowerCase();
-      document.getElementById('grid').innerHTML = GAMES.filter(g => (g.title.toLowerCase().includes(s) || g.desc.toLowerCase().includes(s)) && (curCat === 'all' || (curCat === 'liked' ? liked.includes(g.id) : g.c === curCat))).map(cardHTML).join('');
-      const b = document.getElementById('p-like');
-      if (b && curId) { b.classList.toggle('liked', liked.includes(curId)); b.textContent = liked.includes(curId) ? '♥ Liked' : '♡ Like'; }
-    }
-    function toggleLike(id) { liked = liked.includes(id) ? liked.filter(x => x !== id) : [...liked, id]; localStorage.setItem('nx_liked', JSON.stringify(liked)); render(); if (curId) renderRecs(); }
-    function likeBtn(e, id) { e.stopPropagation(); toggleLike(id); }
-    function renderRecs() {
-      const g = GAMES.find(x => x.id === curId);
-      const list = [...GAMES.filter(x => x.id !== curId && x.c === g.c), ...GAMES.filter(x => x.id !== curId && x.c !== g.c)].slice(0, 4);
-      document.getElementById('rec-grid').innerHTML = list.map(cardHTML).join('');
-    }
-    function play(id) { const g = GAMES.find(x => x.id === id); curId = id; document.getElementById('t').textContent = g.title; f.src = g.url; document.getElementById('home').style.display = 'none'; document.getElementById('player').style.display = 'flex'; render(); renderRecs(); window.scrollTo(0,0); }
-    function goHome() { f.src = ''; curId = ''; document.body.classList.remove('dim'); document.getElementById('player').style.display = 'none'; document.getElementById('home').style.display = 'block'; render(); }
-    function cat(c, el) { curCat = c; document.querySelectorAll('.pill').forEach(p => p.classList.remove('active')); el.classList.add('active'); render(); }
-    function flt() { if (document.getElementById('home').style.display === 'none') goHome(); else render(); }
-    render();
-  <script>
+    <script>
     const GAMES = [
       { id: '1v1', title: '1v1.LOL', desc: 'Build & Shoot Arena', c: 'action', icon: '🎯 1V1', bg: 'linear-gradient(135deg,#4c1d95,#1e1b4b)', url: 'selenite/1v1lol/' },
       { id: '2048', title: '2048', desc: 'Number Merge Puzzle', c: 'arcade', icon: '🔢 2048', bg: 'linear-gradient(135deg,#164e63,#1e1b4b)', url: 'selenite/2048/' },
@@ -172,4 +141,3 @@
   </script>
 </body>
 </html>
-
