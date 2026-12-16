@@ -2,50 +2,108 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Nexus Play</title>
   <style>
-    body { margin: 0; font-family: system-ui, sans-serif; background: #07060e; color: #fff; }
-    header { background: #110f1f; padding: 15px 30px; border-bottom: 1px solid #282342; display: flex; justify-content: space-between; align-items: center; }
-    .logo { font-size: 1.4rem; font-weight: 900; cursor: pointer; }
-    .logo span { color: #22d3ee; }
-    .container { max-width: 1200px; margin: 30px auto; padding: 0 20px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; }
-    .card { background: #18152b; border: 1px solid #282342; border-radius: 10px; padding: 20px; text-align: center; cursor: pointer; transition: 0.2s; }
-    .card:hover { border-color: #8b5cf6; transform: translateY(-3px); }
+    :root { --bg: #07060e; --panel: #110f1f; --card: #18152b; --accent: #8b5cf6; --accent2: #22d3ee; --glow: rgba(139, 92, 246, 0.35); --text: #f8fafc; --muted: #94a3b8; --border: #282342; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: radial-gradient(circle at 50% 0%, #24154a 0%, var(--bg) 60%); color: var(--text); font-family: system-ui, sans-serif; min-height: 100vh; }
+    header { background: rgba(17, 15, 31, 0.9); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); padding: 14px 30px; display: flex; justify-content: space-between; align-items: center; gap: 16px; position: sticky; top: 0; z-index: 100; }
+    .logo { font-size: 1.35rem; font-weight: 900; letter-spacing: 1px; cursor: pointer; }
+    .logo span { color: var(--accent2); text-shadow: 0 0 12px var(--glow); }
+    .search input { width: 280px; background: var(--bg); border: 1px solid var(--border); color: var(--text); padding: 8px 15px; border-radius: 20px; font-size: 0.88rem; outline: none; }
+    .search input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--glow); }
+    .wrap { max-width: 1280px; margin: 24px auto; padding: 0 24px; }
+    .hero { background: linear-gradient(120deg, #2e1065, #110f1f 60%, #164e63); border: 1px solid var(--border); border-radius: 14px; padding: 22px 28px; margin-bottom: 22px; display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
+    .hero small { color: var(--accent2); font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; }
+    .hero h1 { font-size: 1.5rem; margin: 4px 0; }
+    .hero p { color: var(--muted); font-size: 0.86rem; }
+    .btn-hero { background: linear-gradient(90deg, var(--accent), var(--accent2)); color: #fff; border: none; padding: 10px 22px; border-radius: 8px; font-weight: 700; cursor: pointer; }
+    .bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; }
+    .pills { display: flex; gap: 8px; flex-wrap: wrap; }
+    .pill { background: var(--card); color: var(--muted); border: 1px solid var(--border); padding: 6px 14px; border-radius: 16px; font-size: 0.82rem; font-weight: 600; cursor: pointer; transition: 0.15s; }
+    .pill.active, .pill:hover { background: var(--accent); color: #fff; border-color: var(--accent); box-shadow: 0 0 12px var(--glow); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(215px, 1fr)); gap: 18px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; cursor: pointer; transition: 0.18s; position: relative; display: flex; flex-direction: column; }
+    .card:hover { transform: translateY(-4px); border-color: var(--accent); box-shadow: 0 0 18px var(--glow); }
+    .fav { position: absolute; top: 8px; left: 8px; z-index: 5; background: rgba(7, 6, 14, 0.85); border: 1px solid var(--border); color: var(--muted); width: 28px; height: 28px; border-radius: 50%; font-size: 0.9rem; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+    .fav.on { color: #facc15; border-color: #facc15; }
+    .thumb { height: 115px; display: flex; align-items: center; justify-content: center; font-size: 2rem; font-weight: 900; position: relative; }
+    .tag { position: absolute; top: 8px; right: 8px; background: rgba(7, 6, 14, 0.85); color: var(--accent2); font-size: 0.65rem; font-weight: 700; padding: 2px 7px; border-radius: 6px; text-transform: uppercase; }
+    .info { padding: 12px 14px; background: var(--panel); border-top: 1px solid var(--border); }
+    .info h3 { font-size: 0.95rem; margin-bottom: 2px; }
+    .info p { font-size: 0.76rem; color: var(--muted); }
     #player { display: none; flex-direction: column; gap: 10px; }
-    iframe { width: 100%; height: 80vh; border: none; border-radius: 10px; background: #000; }
-    button { background: #8b5cf6; color: #fff; border: none; padding: 8px 16px; border-radius: 6px; font-weight: bold; cursor: pointer; width: fit-content; }
+    .back { align-self: flex-start; background: var(--card); color: var(--text); border: 1px solid var(--border); padding: 6px 14px; border-radius: 8px; font-size: 0.84rem; font-weight: 600; cursor: pointer; }
+    .back:hover { border-color: var(--accent); color: var(--accent2); }
+    .box { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; max-width: 1080px; width: 100%; margin: 0 auto; position: relative; z-index: 20; }
+    .view { width: 100%; aspect-ratio: 16 / 9; background: #000; }
+    iframe { width: 100%; height: 100%; border: none; display: block; }
+    .tools { padding: 4px 12px; min-height: 34px; display: flex; justify-content: space-between; align-items: center; background: var(--panel); border-top: 1px solid var(--border); }
+    .now { display: flex; align-items: center; gap: 8px; }
+    .now small { color: var(--accent2); font-size: 0.62rem; font-weight: 700; text-transform: uppercase; background: rgba(34, 211, 238, 0.15); padding: 2px 5px; border-radius: 3px; }
+    .now h2 { font-size: 0.84rem; font-weight: 600; }
+    .acts { display: flex; gap: 5px; }
+    .btn { background: var(--card); color: var(--text); border: 1px solid var(--border); padding: 3px 9px; border-radius: 5px; font-size: 0.74rem; font-weight: 600; cursor: pointer; }
+    .btn:hover { border-color: var(--accent); color: var(--accent2); }
+    .btn-p { background: var(--accent); color: #fff; border: none; }
+    body.dim::after { content: ""; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.85); z-index: 10; pointer-events: none; }
   </style>
 </head>
 <body>
   <header>
     <div class="logo" onclick="goHome()">⚡ NEXUS<span>PLAY</span></div>
+    <div class="search"><input type="text" id="q" placeholder="Search games..." oninput="flt()"></div>
   </header>
-  <div class="container">
-    <div id="home" class="grid">
-      <div class="card" onclick="play('selenite/1v1lol/')"><h3>🎯 1v1.LOL</h3></div>
-      <div class="card" onclick="play('selenite/2048/')"><h3>🔢 2048</h3></div>
-      <div class="card" onclick="play('selenite/adofai/')"><h3>🔥 ADOFAI</h3></div>
-      <div class="card" onclick="play('selenite/amongus/')"><h3>🚀 Among Us</h3></div>
-      <div class="card" onclick="play('selenite/1on1soccer/')"><h3>⚽ 1 on 1 Soccer</h3></div>
-      <div class="card" onclick="play('selenite/ageofwar/')"><h3>⚔️ Age of War</h3></div>
+  <div class="wrap">
+    <div id="home">
+      <div class="hero">
+        <div><small>Featured Game</small><h1>1v1.LOL</h1><p>Build, edit, and outshoot opponents in fast-paced arena battles.</p></div>
+        <button type="button" class="btn-hero" onclick="play('1v1.LOL','selenite/1v1lol/')">▶ Play 1v1.LOL</button>
+      </div>
+      <div class="bar">
+        <h2>Game Library</h2>
+        <div class="pills">
+          <button type="button" class="pill active" onclick="cat('all',this)">All</button>
+          <button type="button" class="pill" onclick="cat('fav',this)">★ Favorites</button>
+          <button type="button" class="pill" onclick="cat('action',this)">Action</button>
+          <button type="button" class="pill" onclick="cat('sports',this)">Sports</button>
+          <button type="button" class="pill" onclick="cat('arcade',this)">Arcade</button>
+        </div>
+      </div>
+      <div class="grid">
+        <div class="card" data-id="1v1" data-c="action" onclick="play('1v1.LOL','selenite/1v1lol/')"><button type="button" class="fav" onclick="fav(event,'1v1')">★</button><div class="thumb" style="background:linear-gradient(135deg,#4c1d95,#1e1b4b)">🎯 1V1<span class="tag">Action</span></div><div class="info"><h3>1v1.LOL</h3><p>Build & Shoot Arena</p></div></div>
+        <div class="card" data-id="2048" data-c="arcade" onclick="play('2048','selenite/2048/')"><button type="button" class="fav" onclick="fav(event,'2048')">★</button><div class="thumb" style="background:linear-gradient(135deg,#164e63,#1e1b4b)">🔢 2048<span class="tag">Arcade</span></div><div class="info"><h3>2048</h3><p>Number Merge Puzzle</p></div></div>
+        <div class="card" data-id="adofai" data-c="arcade" onclick="play('ADOFAI','selenite/adofai/')"><button type="button" class="fav" onclick="fav(event,'adofai')">★</button><div class="thumb" style="background:linear-gradient(135deg,#701a75,#2e1065)">🔥❄️<span class="tag">Arcade</span></div><div class="info"><h3>ADOFAI</h3><p>Rhythm Orbit Challenge</p></div></div>
+        <div class="card" data-id="among" data-c="arcade" onclick="play('Among Us','selenite/amongus/')"><button type="button" class="fav" onclick="fav(event,'among')">★</button><div class="thumb" style="background:linear-gradient(135deg,#881337,#311042)">🚀 AU<span class="tag">Arcade</span></div><div class="info"><h3>Among Us</h3><p>Space Crew Deduction</p></div></div>
+        <div class="card" data-id="soccer" data-c="sports" onclick="play('1 on 1 Soccer','selenite/1on1soccer/')"><button type="button" class="fav" onclick="fav(event,'soccer')">★</button><div class="thumb" style="background:linear-gradient(135deg,#4338ca,#1e1b4b)">⚽ 1V1<span class="tag">Sports</span></div><div class="info"><h3>1 on 1 Soccer</h3><p>Head-to-Head Pitch</p></div></div>
+        <div class="card" data-id="war" data-c="action" onclick="play('Age of War','selenite/ageofwar/')"><button type="button" class="fav" onclick="fav(event,'war')">★</button><div class="thumb" style="background:linear-gradient(135deg,#5b21b6,#0f172a)">⚔️ AOW<span class="tag">Action</span></div><div class="info"><h3>Age of War</h3><p>Evolve & Conquer</p></div></div>
+      </div>
     </div>
     <div id="player">
-      <button onclick="goHome()">← Back to Games</button>
-      <iframe id="frame" allowfullscreen></iframe>
+      <button type="button" class="back" onclick="goHome()">← Back to Library</button>
+      <div class="box">
+        <div class="view"><iframe id="f" allowfullscreen></iframe></div>
+        <div class="tools">
+          <div class="now"><small>Playing</small><h2 id="t">Game</h2></div>
+          <div class="acts">
+            <button type="button" class="btn" onclick="f.src=f.src">↻ Reload</button>
+            <button type="button" class="btn" onclick="document.body.classList.toggle('dim')">💡 Theater</button>
+            <button type="button" class="btn btn-p" onclick="f.requestFullscreen()">⛶ Fullscreen</button>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
   <script>
-    function play(url) {
-      document.getElementById('frame').src = url;
-      document.getElementById('home').style.display = 'none';
-      document.getElementById('player').style.display = 'flex';
-    }
-    function goHome() {
-      document.getElementById('frame').src = '';
-      document.getElementById('player').style.display = 'none';
-      document.getElementById('home').style.display = 'grid';
-    }
+    let cur = 'all', favs = JSON.parse(localStorage.getItem('nx_favs') || '[]');
+    function sync() { document.querySelectorAll('.card').forEach(c => c.querySelector('.fav').classList.toggle('on', favs.includes(c.dataset.id))); }
+    function fav(e, id) { e.stopPropagation(); favs = favs.includes(id) ? favs.filter(x => x !== id) : [...favs, id]; localStorage.setItem('nx_favs', JSON.stringify(favs)); sync(); flt(); }
+    function play(title, url) { document.getElementById('t').textContent = title; f.src = url; document.getElementById('home').style.display = 'none'; document.getElementById('player').style.display = 'flex'; }
+    function goHome() { f.src = ''; document.body.classList.remove('dim'); document.getElementById('player').style.display = 'none'; document.getElementById('home').style.display = 'block'; }
+    function cat(c, el) { cur = c; document.querySelectorAll('.pill').forEach(p => p.classList.remove('active')); el.classList.add('active'); flt(); }
+    function flt() { if (document.getElementById('home').style.display === 'none') goHome(); const s = q.value.toLowerCase(); document.querySelectorAll('.card').forEach(x => { const ok = cur === 'all' || (cur === 'fav' ? favs.includes(x.dataset.id) : x.dataset.c === cur); x.style.display = (x.textContent.toLowerCase().includes(s) && ok) ? 'flex' : 'none'; }); }
+    sync();
   </script>
 </body>
 </html>
