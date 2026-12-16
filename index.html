@@ -130,39 +130,30 @@
     function flt() { if (document.getElementById('home').style.display === 'none') goHome(); else render(); }
     render();
   <script>
-    const GRADIENTS = [
-      'linear-gradient(135deg,#4c1d95,#1e1b4b)',
-      'linear-gradient(135deg,#164e63,#1e1b4b)',
-      'linear-gradient(135deg,#701a75,#2e1065)',
-      'linear-gradient(135deg,#881337,#311042)',
-      'linear-gradient(135deg,#4338ca,#1e1b4b)',
-      'linear-gradient(135deg,#5b21b6,#0f172a)'
+    const GAMES = [
+      { id: '1v1', title: '1v1.LOL', desc: 'Build & Shoot Arena', c: 'action', icon: '🎯 1V1', bg: 'linear-gradient(135deg,#4c1d95,#1e1b4b)', url: 'selenite/1v1lol/' },
+      { id: '2048', title: '2048', desc: 'Number Merge Puzzle', c: 'arcade', icon: '🔢 2048', bg: 'linear-gradient(135deg,#164e63,#1e1b4b)', url: 'selenite/2048/' },
+      { id: 'adofai', title: 'ADOFAI', desc: 'Rhythm Orbit Challenge', c: 'arcade', icon: '🔥❄️', bg: 'linear-gradient(135deg,#701a75,#2e1065)', url: 'selenite/adofai/' },
+      { id: 'among', title: 'Among Us', desc: 'Space Crew Deduction', c: 'arcade', icon: '🚀 AU', bg: 'linear-gradient(135deg,#881337,#311042)', url: 'selenite/amongus/' },
+      { id: 'soccer', title: '1 on 1 Soccer', desc: 'Head-to-Head Pitch', c: 'sports', icon: '⚽ 1V1', bg: 'linear-gradient(135deg,#4338ca,#1e1b4b)', url: 'selenite/1on1soccer/' },
+      { id: 'war', title: 'Age of War', desc: 'Evolve & Conquer', c: 'action', icon: '⚔️ AOW', bg: 'linear-gradient(135deg,#5b21b6,#0f172a)', url: 'selenite/ageofwar/' },
+      { id: 'rl', title: '2D Rocket League', desc: 'Car Soccer Turbo', c: 'sports', icon: '🏎️ RL', bg: 'linear-gradient(135deg,#1d4ed8,#172554)', url: 'selenite/2drocketleague/' },
+      { id: 'dark', title: 'A Dark Room', desc: 'Minimalist Text RPG', c: 'arcade', icon: '🕯️ ADR', bg: 'linear-gradient(135deg,#3730a3,#09090b)', url: 'selenite/adarkroom/' },
+      { id: 'rb', title: 'Retro Bowl', desc: '8-Bit Football Franchise', c: 'sports', icon: '🏈 RB', bg: 'linear-gradient(135deg,#3b0764,#1e1b4b)', url: 'selenite/retro-bowl/' },
+      { id: 'slope', title: 'Slope', desc: 'Neon 3D Speed Runner', c: 'action', icon: '⚡ SL', bg: 'linear-gradient(135deg,#0f766e,#1e1b4b)', url: 'selenite/slope/' },
+      { id: 'subway', title: 'Subway Surfers', desc: 'Endless Track Runner', c: 'arcade', icon: '🏃 SS', bg: 'linear-gradient(135deg,#6d28d9,#1e1b4b)', url: 'selenite/subwaysurfers/' },
+      { id: 'hook', title: 'Stickman Hook', desc: 'Physics Grappling Swing', c: 'arcade', icon: '🪝 SH', bg: 'linear-gradient(135deg,#4c1d95,#311042)', url: 'selenite/stickman-hook/' },
+      { id: 'basket', title: 'Basket Random', desc: '2-Player Physics Hoops', c: 'sports', icon: '🏀 BR', bg: 'linear-gradient(135deg,#9a3412,#1e1b4b)', url: 'selenite/basket-random/' },
+      { id: 'bitlife', title: 'BitLife', desc: 'Life Simulator', c: 'arcade', icon: '🧬 BL', bg: 'linear-gradient(135deg,#065f46,#0f172a)', url: 'selenite/bitlife/' },
+      { id: 'cookie', title: 'Cookie Clicker', desc: 'Idle Bakery Empire', c: 'arcade', icon: '🍪 CC', bg: 'linear-gradient(135deg,#78350f,#1e1b4b)', url: 'selenite/cookieclicker/' },
+      { id: 'drift', title: 'Drift Boss', desc: 'One-Button Car Drifting', c: 'action', icon: '🚗 DB', bg: 'linear-gradient(135deg,#be123c,#1e1b4b)', url: 'selenite/drift-boss/' }
     ];
-    let GAMES = [];
+
     let curCat = 'all', curId = '', liked = JSON.parse(localStorage.getItem('nx_liked') || '[]');
-
-    async function loadAllGames() {
-      const res = await fetch('https://api.git' + 'https://hub.com');
-      const items = await res.json();
-      GAMES = items.filter(x => x.type === 'dir').map((folder, i) => {
-        const cleanTitle = folder.name.replace(/-/g, ' ').replace(/\b\w/g, l => l.toUpperCase());
-        return {
-          id: folder.name,
-          title: cleanTitle,
-          desc: 'Instant Play • WebGL/HTML5',
-          c: i % 3 === 0 ? 'action' : (i % 3 === 1 ? 'arcade' : 'sports'),
-          icon: '🎮 ' + cleanTitle.slice(0, 3).toUpperCase(),
-          bg: GRADIENTS[i % GRADIENTS.length],
-          url: `selenite/${folder.name}/`
-        };
-      });
-      render();
-    }
-
     function cardHTML(g) { return `<div class="card" onclick="play('${g.id}')"><button type="button" class="like ${liked.includes(g.id)?'on':''}" onclick="likeBtn(event,'${g.id}')">♥</button><div class="thumb" style="background:${g.bg}">${g.icon}<span class="tag">${g.c}</span></div><div class="info"><h3>${g.title}</h3><p>${g.desc}</p></div></div>`; }
     function render() {
       const s = q.value.toLowerCase();
-      document.getElementById('grid').innerHTML = GAMES.filter(g => g.title.toLowerCase().includes(s) && (curCat === 'all' || (curCat === 'liked' ? liked.includes(g.id) : g.c === curCat))).map(cardHTML).join('');
+      document.getElementById('grid').innerHTML = GAMES.filter(g => (g.title.toLowerCase().includes(s) || g.desc.toLowerCase().includes(s)) && (curCat === 'all' || (curCat === 'liked' ? liked.includes(g.id) : g.c === curCat))).map(cardHTML).join('');
       const b = document.getElementById('p-like');
       if (b && curId) { b.classList.toggle('liked', liked.includes(curId)); b.textContent = liked.includes(curId) ? '♥ Liked' : '♡ Like'; }
     }
@@ -177,7 +168,8 @@
     function goHome() { f.src = ''; curId = ''; document.body.classList.remove('dim'); document.getElementById('player').style.display = 'none'; document.getElementById('home').style.display = 'block'; render(); }
     function cat(c, el) { curCat = c; document.querySelectorAll('.pill').forEach(p => p.classList.remove('active')); el.classList.add('active'); render(); }
     function flt() { if (document.getElementById('home').style.display === 'none') goHome(); else render(); }
-    loadAllGames();
+    render();
   </script>
 </body>
 </html>
+
