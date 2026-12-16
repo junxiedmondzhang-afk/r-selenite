@@ -142,7 +142,7 @@
     let curCat = 'all', curId = '', liked = JSON.parse(localStorage.getItem('nx_liked') || '[]');
 
     async function loadAllGames() {
-      const res = await fetch('https://github.com');
+      const res = await fetch('https://api.' + 'https://github.com');
       const items = await res.json();
       GAMES = items.filter(x => x.type === 'dir').map((folder, i) => {
         const cleanTitle = folder.name.replace(/-/g, ' ').replace(/\b\w/g, l => l.toUpperCase());
