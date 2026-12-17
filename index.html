@@ -74,17 +74,12 @@
         <div><small>Featured Game</small><h1>1v1.LOL</h1><p>Build, edit, and outshoot opponents in fast-paced arena battles.</p></div>
         <button type="button" class="btn-hero" onclick="play('1v1lol')">▶ Play 1v1.LOL</button>
       </div>
-            <div id="pop-box" style="margin-bottom: 32px;">
-        <div class="bar">
-          <h2>🔥 Popular Now</h2>
-        </div>
-        <div class="grid" id="pop-grid"></div>
-      </div>
       <div class="bar">
         <h2>Game Library</h2>
         <div class="pills">
           <button type="button" class="pill active" onclick="cat('all',this)">All</button>
           <button type="button" class="pill" onclick="cat('liked',this)">♥ Liked</button>
+          <button type="button" class="pill" onclick="cat('popular',this)">🔥 Popular</button>
           <button type="button" class="pill" onclick="cat('action',this)">Action</button>
           <button type="button" class="pill" onclick="cat('sports',this)">Sports</button>
           <button type="button" class="pill" onclick="cat('arcade',this)">Arcade</button>
@@ -146,28 +141,28 @@
       { id: 'tinyfishing', title: 'Tiny Fishing', desc: 'Cast & Upgrade Catch', c: 'arcade', icon: '🎣', bg: 'linear-gradient(135deg,#0e7490,#0f172a)', url: 'selenite/tinyfishing/index.html' },
       { id: 'vex2', title: 'Vex 2', desc: 'Stickman Parkour Traps', c: 'action', icon: '🥷', bg: 'linear-gradient(135deg,#881337,#1e1b4b)', url: 'selenite/vex2/index.html' },
       { id: 'worldshardestgame', title: "World's Hardest Game", desc: 'Precision Maze Dodge', c: 'arcade', icon: '🟥', bg: 'linear-gradient(135deg,#b91c1c,#1e1b4b)', url: 'selenite/worldshardestgame/index.html' },
-      { id: 'pool', title: '8 Ball Pool', desc: 'Classic Billiards Table', c: 'sports', icon: '🎱 PL', bg: 'linear-gradient(135deg,#065f46,#0f172a)', url: 'selenite/pool/index.html' },
-      { id: 'ducklife1', title: 'Duck Life 1', desc: 'Train & Race Your Duck', c: 'arcade', icon: '🦆 DL1', bg: 'linear-gradient(135deg,#b45309,#1e1b4b)', url: 'selenite/ducklife1/index.html' },
-      { id: 'ducklife2', title: 'Duck Life 2', desc: 'World Championship Racing', c: 'arcade', icon: '🦆 DL2', bg: 'linear-gradient(135deg,#9a3412,#1e1b4b)', url: 'selenite/ducklife2/index.html' },
-      { id: 'ducklife3', title: 'Duck Life 3', desc: 'Evolution Duck Racing', c: 'arcade', icon: '🦆 DL3', bg: 'linear-gradient(135deg,#7c2d12,#1e1b4b)', url: 'selenite/ducklife3/index.html' },
-      { id: 'basketbros', title: 'Basket Bros', desc: 'Fast-Paced Arcade Hoops', c: 'sports', icon: '🏀 BB', bg: 'linear-gradient(135deg,#c2410c,#1e1b4b)', url: 'selenite/basketbros/index.html' },
-      { id: 'basketball-stars', title: 'Basketball Stars', desc: '1v1 & 2v2 Streetball', c: 'sports', icon: '⭐ BS', bg: 'linear-gradient(135deg,#9a3412,#311042)', url: 'selenite/basketball-stars/index.html' },
-      { id: 'boxingrandom', title: 'Boxing Random', desc: '2-Player Physics Boxing', c: 'sports', icon: '🥊 BR', bg: 'linear-gradient(135deg,#991b1b,#1e1b4b)', url: 'selenite/boxingrandom/index.html' },
-      { id: 'achieveunlocked', title: 'Achievement Unlocked', desc: 'Elephant Trophy Platformer', c: 'arcade', icon: '🏆 AU', bg: 'linear-gradient(135deg,#4338ca,#1e1b4b)', url: 'selenite/achieveunlocked/index.html' },
-      { id: 'drivemad', title: 'Drive Mad', desc: 'Monster Truck Stunt Tracks', c: 'action', icon: '🚙 DM', bg: 'linear-gradient(135deg,#be123c,#1e1b4b)', url: 'selenite/drivemad/index.html' },
-      { id: 'funnyballgame', title: 'Funny Ball Game', desc: 'Arcade Ball Physics', c: 'arcade', icon: '⚽ FB', bg: 'linear-gradient(135deg,#0369a1,#0f172a)', url: 'selenite/funnyballgame/index.html' },
-      { id: 'funnyshooter', title: 'Funny Shooter', desc: '3D Arena FPS Chaos', c: 'action', icon: '🔫 FS', bg: 'linear-gradient(135deg,#7f1d1d,#1e1b4b)', url: 'selenite/funnyshooter/index.html' },
-      { id: 'geometryrash', title: 'Geometry Rash', desc: 'Rhythm Dash Challenge', c: 'arcade', icon: '🔷 GR', bg: 'linear-gradient(135deg,#1d4ed8,#1e1b4b)', url: 'selenite/geometryrash/index.html' },
-      { id: 'offline-mc', title: 'Minecraft Classic', desc: 'Offline Block Sandbox', c: 'arcade', icon: '⛏️ MC', bg: 'linear-gradient(135deg,#14532d,#0f172a)', url: 'selenite/offline-mc/index.html' },
-      { id: 'pong', title: 'Pong', desc: 'Retro Arcade Paddle Duel', c: 'arcade', icon: '🏓 PG', bg: 'linear-gradient(135deg,#312e81,#09090b)', url: 'selenite/pong/index.html' },
-      { id: 'retrobowlcollege', title: 'Retro Bowl College', desc: 'College Football Franchise', c: 'sports', icon: '🎓 RBC', bg: 'linear-gradient(135deg,#4c1d95,#1e1b4b)', url: 'selenite/retrobowlcollege/index.html' },
-      { id: 'riddleschooltransfer', title: 'Riddle Transfer', desc: 'Point-and-Click Escape', c: 'arcade', icon: '🏫 RT', bg: 'linear-gradient(135deg,#0f766e,#1e1b4b)', url: 'selenite/riddleschooltransfer/index.html' },
-      { id: 'snake', title: 'Snake', desc: 'Classic Arcade Grower', c: 'arcade', icon: '🐍 SN', bg: 'linear-gradient(135deg,#15803d,#0f172a)', url: 'selenite/snake/index.html' },
-      { id: 'snowrider3d', title: 'Snow Rider 3D', desc: 'Downhill Sledding Dodger', c: 'sports', icon: '🛷 SR', bg: 'linear-gradient(135deg,#0284c7,#1e1b4b)', url: 'selenite/snowrider3d/index.html' },
-      { id: 'yohoho', title: 'YoHoHo.io', desc: 'Pirate Battle Royale', c: 'action', icon: '🏴‍☠️ YH', bg: 'linear-gradient(135deg,#881337,#1e1b4b)', url: 'selenite/yohoho/index.html' },
-      { id: 'supermario64', title: 'Super Mario 64', desc: '3D Platformer Classic', c: 'arcade', icon: '🍄 SM64', bg: 'linear-gradient(135deg,#b91c1c,#1e3a8a)', url: 'selenite/supermario64/index.html' },
-      { id: 'webretro', title: 'WebRetro', desc: 'Multi-Console Emulator', c: 'arcade', icon: '🕹️ WR', bg: 'linear-gradient(135deg,#5b21b6,#0f172a)', url: 'selenite/webretro/index.html' },
-      { id: 'stickmangolf', title: 'Stickman Golf', desc: 'Trick-Shot Mini Golf', c: 'sports', icon: '⛳ SG', bg: 'linear-gradient(135deg,#047857,#1e1b4b)', url: 'selenite/stickmangolf/index.html' },
+      { id: 'pool', title: '8 Ball Pool', desc: 'Classic Billiards Table', c: 'sports', icon: '🎱', bg: 'linear-gradient(135deg,#065f46,#0f172a)', url: 'selenite/pool/index.html' },
+      { id: 'ducklife1', title: 'Duck Life 1', desc: 'Train & Race Your Duck', c: 'arcade', icon: '🦆', bg: 'linear-gradient(135deg,#b45309,#1e1b4b)', url: 'selenite/ducklife1/index.html' },
+      { id: 'ducklife2', title: 'Duck Life 2', desc: 'World Championship Racing', c: 'arcade', icon: '🦆', bg: 'linear-gradient(135deg,#9a3412,#1e1b4b)', url: 'selenite/ducklife2/index.html' },
+      { id: 'ducklife3', title: 'Duck Life 3', desc: 'Evolution Duck Racing', c: 'arcade', icon: '🦆', bg: 'linear-gradient(135deg,#7c2d12,#1e1b4b)', url: 'selenite/ducklife3/index.html' },
+      { id: 'basketbros', title: 'Basket Bros', desc: 'Fast-Paced Arcade Hoops', c: 'sports', icon: '🏀', bg: 'linear-gradient(135deg,#c2410c,#1e1b4b)', url: 'selenite/basketbros/index.html' },
+      { id: 'basketball-stars', title: 'Basketball Stars', desc: '1v1 & 2v2 Streetball', c: 'sports', icon: '⭐', bg: 'linear-gradient(135deg,#9a3412,#311042)', url: 'selenite/basketball-stars/index.html' },
+      { id: 'boxingrandom', title: 'Boxing Random', desc: '2-Player Physics Boxing', c: 'sports', icon: '🥊', bg: 'linear-gradient(135deg,#991b1b,#1e1b4b)', url: 'selenite/boxingrandom/index.html' },
+      { id: 'achieveunlocked', title: 'Achievement Unlocked', desc: 'Elephant Trophy Platformer', c: 'arcade', icon: '🏆', bg: 'linear-gradient(135deg,#4338ca,#1e1b4b)', url: 'selenite/achieveunlocked/index.html' },
+      { id: 'drivemad', title: 'Drive Mad', desc: 'Monster Truck Stunt Tracks', c: 'action', icon: '🚙', bg: 'linear-gradient(135deg,#be123c,#1e1b4b)', url: 'selenite/drivemad/index.html' },
+      { id: 'funnyballgame', title: 'Funny Ball Game', desc: 'Arcade Ball Physics', c: 'arcade', icon: '⚽', bg: 'linear-gradient(135deg,#0369a1,#0f172a)', url: 'selenite/funnyballgame/index.html' },
+      { id: 'funnyshooter', title: 'Funny Shooter', desc: '3D Arena FPS Chaos', c: 'action', icon: '🔫', bg: 'linear-gradient(135deg,#7f1d1d,#1e1b4b)', url: 'selenite/funnyshooter/index.html' },
+      { id: 'geometryrash', title: 'Geometry Rash', desc: 'Rhythm Dash Challenge', c: 'arcade', icon: '🔷', bg: 'linear-gradient(135deg,#1d4ed8,#1e1b4b)', url: 'selenite/geometryrash/index.html' },
+      { id: 'offline-mc', title: 'Minecraft Classic', desc: 'Offline Block Sandbox', c: 'arcade', icon: '⛏️', bg: 'linear-gradient(135deg,#14532d,#0f172a)', url: 'selenite/offline-mc/index.html' },
+      { id: 'pong', title: 'Pong', desc: 'Retro Arcade Paddle Duel', c: 'arcade', icon: '🏓', bg: 'linear-gradient(135deg,#312e81,#09090b)', url: 'selenite/pong/index.html' },
+      { id: 'retrobowlcollege', title: 'Retro Bowl College', desc: 'College Football Franchise', c: 'sports', icon: '🎓', bg: 'linear-gradient(135deg,#4c1d95,#1e1b4b)', url: 'selenite/retrobowlcollege/index.html' },
+      { id: 'riddleschooltransfer', title: 'Riddle Transfer', desc: 'Point-and-Click Escape', c: 'arcade', icon: '🏫', bg: 'linear-gradient(135deg,#0f766e,#1e1b4b)', url: 'selenite/riddleschooltransfer/index.html' },
+      { id: 'snake', title: 'Snake', desc: 'Classic Arcade Grower', c: 'arcade', icon: '🐍', bg: 'linear-gradient(135deg,#15803d,#0f172a)', url: 'selenite/snake/index.html' },
+      { id: 'snowrider3d', title: 'Snow Rider 3D', desc: 'Downhill Sledding Dodger', c: 'sports', icon: '🛷', bg: 'linear-gradient(135deg,#0284c7,#1e1b4b)', url: 'selenite/snowrider3d/index.html' },
+      { id: 'yohoho', title: 'YoHoHo.io', desc: 'Pirate Battle Royale', c: 'action', icon: '🏴‍☠️', bg: 'linear-gradient(135deg,#881337,#1e1b4b)', url: 'selenite/yohoho/index.html' },
+      { id: 'supermario64', title: 'Super Mario 64', desc: '3D Platformer Classic', c: 'arcade', icon: '🍄', bg: 'linear-gradient(135deg,#b91c1c,#1e3a8a)', url: 'selenite/supermario64/index.html' },
+      { id: 'webretro', title: 'WebRetro', desc: 'Multi-Console Emulator', c: 'arcade', icon: '🕹️', bg: 'linear-gradient(135deg,#5b21b6,#0f172a)', url: 'selenite/webretro/index.html' },
+      { id: 'stickmangolf', title: 'Stickman Golf', desc: 'Trick-Shot Mini Golf', c: 'sports', icon: '⛳', bg: 'linear-gradient(135deg,#047857,#1e1b4b)', url: 'selenite/stickmangolf/index.html' },
       ];
       const POPULAR_IDS = [
   'retrobowl', 'slope2', 'basketrandom', 'monstertracks', 'tunnelrush',
