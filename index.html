@@ -66,8 +66,11 @@
 <body>
   <header>
     <div class="logo" onclick="goHome()">⚡ NEXUS<span>PLAY</span></div>
-    <div class="search"><input type="text" id="q" placeholder="Search games..." oninput="flt()"></div>
-  </header>
+        <div style="display:flex;align-items:center;gap:10px;">
+      <button type="button" class="btn" onclick="shareSite(this)">🔗 Share</button>
+      <div class="search"><input type="text" id="q" placeholder="Search games..." oninput="flt()"></div>
+     </div>
+    </div>
   <div class="wrap">
     <div id="home">
       <div class="hero">
@@ -197,6 +200,17 @@
     function cat(c, el) { curCat = c; document.querySelectorAll('.pill').forEach(p => p.classList.remove('active')); el.classList.add('active'); render(); }
     function flt() { if (document.getElementById('home').style.display === 'none') goHome(); else render(); }
     render();
+    function shareSite(btn) {
+      const url = window.location.origin;
+      if (navigator.share) {
+        navigator.share({ title: 'Nexus Play — Free Browser Games', url: url }).catch(() => {});
+      } else {
+        navigator.clipboard.writeText(url);
+        const old = btn.textContent;
+        btn.textContent = '✓ Copied!';
+        setTimeout(() => { btn.textContent = old; }, 1800);
+      }
+    }
   </script>
   <script>
   window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
