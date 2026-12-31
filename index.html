@@ -90,6 +90,7 @@
           <button type="button" class="pill active" onclick="cat('all',this)">All</button>
           <button type="button" class="pill" onclick="cat('liked',this)">♥ Liked</button>
           <button type="button" class="pill" onclick="cat('popular',this)">🔥 Popular</button>
+          <button type="button" class="pill" onclick="randomGame()">🎲 Random</button>
           <button type="button" class="pill" onclick="cat('action',this)">Action</button>
           <button type="button" class="pill" onclick="cat('sports',this)">Sports</button>
           <button type="button" class="pill" onclick="cat('arcade',this)">Arcade</button>
@@ -178,7 +179,7 @@
   'retrobowl', 'slope2', 'basketrandom', 'monstertracks', 'tunnelrush',
   'geometrydash', 'crossyroad', 'drifthunters', 'soccerrandom', 'ducklife3',
   'basketbros', 'basketball-stars', 'boxingrandom', 'drivemad', 'offline-mc',
-  'retrobowlcollege', 'snake', 'snowrider3d', 'yohoho', 'supermario64'
+  'retrobowlcollege', 'snake', 'snowrider3d', 'yohoho', 'supermario64', 'rooftopsnipers'
     ];
 
     let curCat = 'all', curId = '', liked = JSON.parse(localStorage.getItem('nx_liked') || '[]');
@@ -217,6 +218,10 @@
         btn.textContent = '✓ Copied!';
         setTimeout(() => { btn.textContent = old; }, 1800);
       }
+    }
+            function randomGame() {
+      const g = GAMES[Math.floor(Math.random() * GAMES.length)];
+      if (g) play(g.id);
     }
   </script>
   <script>
