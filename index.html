@@ -59,7 +59,7 @@
     .now small { color: var(--accent2); font-size: 0.65rem; font-weight: 800; text-transform: uppercase; background: rgba(6, 182, 212, 0.15); border: 1px solid rgba(6, 182, 212, 0.3); padding: 3px 7px; border-radius: 5px; letter-spacing: 0.8px; }
     .now h2 { font-size: 0.95rem; font-weight: 700; }
     .acts { display: flex; gap: 7px; }
-    .btn { background: var(--card); color: var(--text); border: 1px solid var(--border); padding: 6px 12px; border-radius: 7px; font-size: 0.76rem; font-weight: 700; cursor: pointer; transition: 0.2s; }
+    .btn { display: inline-flex; align-items: center; gap: 5px; line-height: 1; background: var(--card); color: var(--text); border: 1px solid var(--border); padding: 6px 12px; border-radius: 7px; font-size: 0.76rem; font-weight: 700; cursor: pointer; transition: 0.2s; }
     .btn:hover { border-color: #a855f7; color: #e9d5ff; box-shadow: 0 0 14px rgba(168, 85, 247, 0.5); }
     .btn.liked { border-color: var(--pink); color: #fff; background: var(--pink); box-shadow: 0 0 12px rgba(244, 63, 94, 0.5); }
     .btn-p { background: linear-gradient(90deg, var(--accent), var(--accent2)); color: #fff; border: none; }
@@ -127,23 +127,27 @@
       { id: 'basketrandom', title: 'Basket Random', desc: '2-Player Physics Hoops', c: 'sports', icon: '🏀', bg: 'linear-gradient(135deg,#9a3412,#1e1b4b)', url: 'selenite/basketrandom/index.html' },
       { id: 'amongus', title: 'Among Us', desc: 'Space Crew Deduction', c: 'arcade', icon: '🚀', bg: 'linear-gradient(135deg,#881337,#311042)', url: 'selenite/amongus/index.html' },
       { id: '2048', title: '2048', desc: 'Number Merge Puzzle', c: 'arcade', icon: '🔢', bg: 'linear-gradient(135deg,#164e63,#1e1b4b)', url: 'selenite/2048/index.html' },
-      { id: 'adofai', title: 'ADOFAI', desc: 'Rhythm Orbit Challenge', c: 'arcade', icon: '🔥', bg: 'linear-gradient(135deg,#701a75,#2e1065)', url: 'selenite/adofai/index.html' },
-      { id: 'bitlife', title: 'BitLife', desc: 'Life Simulator', c: 'arcade', icon: '🧬', bg: 'linear-gradient(135deg,#065f46,#0f172a)', url: 'selenite/bitlife/index.html' },
-      { id: 'cookieclicker', title: 'Cookie Clicker', desc: 'Idle Bakery Empire', c: 'arcade', icon: '🍪', bg: 'linear-gradient(135deg,#78350f,#1e1b4b)', url: 'selenite/cookieclicker/index.html' },
+      { id: 'drivemad', title: 'Drive Mad', desc: 'Monster Truck Stunt Tracks', c: 'action', icon: '🚙', bg: 'linear-gradient(135deg,#be123c,#1e1b4b)', url: 'selenite/drivemad/index.html' },
+      { id: 'snowrider3d', title: 'Snow Rider 3D', desc: 'Downhill Sledding Dodger', c: 'sports', icon: '🛷', bg: 'linear-gradient(135deg,#0284c7,#1e1b4b)', url: 'selenite/snowrider3d/index.html' },
+      { id: 'basketball-stars', title: 'Basketball Stars', desc: '1v1 & 2v2 Streetball', c: 'sports', icon: '⭐', bg: 'linear-gradient(135deg,#9a3412,#311042)', url: 'selenite/basketball-stars/index.html' },
       { id: 'drift-boss', title: 'Drift Boss', desc: 'One-Button Car Drifting', c: 'action', icon: '🚗', bg: 'linear-gradient(135deg,#be123c,#1e1b4b)', url: 'selenite/drift-boss/index.html' },
       { id: 'monstertracks', title: 'Monster Tracks', desc: 'Stunt Car Racing', c: 'action', icon: '🏍️', bg: 'linear-gradient(135deg,#4338ca,#1e1b4b)', url: 'selenite/monstertracks/index.html' },
-      { id: 'run3', title: 'Run 3', desc: 'Space Tunnel Runner', c: 'arcade', icon: '👽', bg: 'linear-gradient(135deg,#312e81,#0f172a)', url: 'selenite/run3/index.html' },
+      { id: 'rooftopsnipers2', title: 'Rooftop Snipers 2', desc: '2-Player Physics Duel', c: 'action', icon: '🔫', bg: 'linear-gradient(135deg,#7c2d12,#1e1b4b)', url: 'selenite/rooftopsnipers2/index.html' },
+      { id: 'retrobowlcollege', title: 'Retro Bowl College', desc: 'College Football Franchise', c: 'sports', icon: '🎓', bg: 'linear-gradient(135deg,#4c1d95,#1e1b4b)', url: 'selenite/retrobowlcollege/index.html' },
       { id: 'tunnelrush', title: 'Tunnel Rush', desc: 'High-Speed Kaleidoscope', c: 'action', icon: '🌀', bg: 'linear-gradient(135deg,#5b21b6,#1e1b4b)', url: 'selenite/tunnelrush/index.html' },
       { id: 'geometrydash', title: 'Geometry Dash', desc: 'Rhythm Obstacle Jumper', c: 'arcade', icon: '🔷', bg: 'linear-gradient(135deg,#1d4ed8,#1e1b4b)', url: 'selenite/geometrydash/index.html' },
       { id: '1on1soccer', title: '1 on 1 Soccer', desc: 'Head-to-Head Pitch', c: 'sports', icon: '⚽', bg: 'linear-gradient(135deg,#4338ca,#1e1b4b)', url: 'selenite/1on1soccer/index.html' },
       { id: 'ageofwar', title: 'Age of War', desc: 'Evolve & Conquer', c: 'action', icon: '⚔️', bg: 'linear-gradient(135deg,#5b21b6,#0f172a)', url: 'selenite/ageofwar/index.html' },
       { id: '2drocketleague', title: '2D Rocket League', desc: 'Car Soccer Turbo', c: 'sports', icon: '🏎️', bg: 'linear-gradient(135deg,#1d4ed8,#172554)', url: 'selenite/2drocketleague/index.html' },
+      { id: 'bitlife', title: 'BitLife', desc: 'Life Simulator', c: 'arcade', icon: '🧬', bg: 'linear-gradient(135deg,#065f46,#0f172a)', url: 'selenite/bitlife/index.html' },
       { id: 'adarkroom', title: 'A Dark Room', desc: 'Minimalist Text RPG', c: 'arcade', icon: '🕯️', bg: 'linear-gradient(135deg,#3730a3,#09090b)', url: 'selenite/adarkroom/index.html' },
       { id: 'fnaf', title: 'FNAF', desc: 'Five Nights Survival', c: 'action', icon: '🐻', bg: 'linear-gradient(135deg,#450a0a,#09090b)', url: 'selenite/fnaf/index.html' },
       { id: 'happywheels', title: 'Happy Wheels', desc: 'Ragdoll Obstacle Course', c: 'action', icon: '🦽', bg: 'linear-gradient(135deg,#7f1d1d,#1e1b4b)', url: 'selenite/happywheels/index.html' },
       { id: 'tetris', title: 'Tetris', desc: 'Classic Block Stacker', c: 'arcade', icon: '🧱', bg: 'linear-gradient(135deg,#1e3a8a,#172554)', url: 'selenite/tetris/index.html' },
+      { id: 'run3', title: 'Run 3', desc: 'Space Tunnel Runner', c: 'arcade', icon: '👽', bg: 'linear-gradient(135deg,#312e81,#0f172a)', url: 'selenite/run3/index.html' },
       { id: 'crossyroad', title: 'Crossy Road', desc: 'Endless Arcade Hopper', c: 'arcade', icon: '🐔', bg: 'linear-gradient(135deg,#047857,#0f172a)', url: 'selenite/crossyroad/index.html' },
       { id: 'drifthunters', title: 'Drift Hunters', desc: '3D Car Tuning & Drift', c: 'action', icon: '🏁', bg: 'linear-gradient(135deg,#991b1b,#1e1b4b)', url: 'selenite/drifthunters/index.html' },
+      { id: 'boxingrandom', title: 'Boxing Random', desc: '2-Player Physics Boxing', c: 'sports', icon: '🥊', bg: 'linear-gradient(135deg,#991b1b,#1e1b4b)', url: 'selenite/boxingrandom/index.html' },
       { id: 'paperio', title: 'Paper.io', desc: 'Territory Capture Arena', c: 'arcade', icon: '📄', bg: 'linear-gradient(135deg,#0369a1,#0f172a)', url: 'selenite/paperio/index.html' },
       { id: 'rooftopsnipers', title: 'Rooftop Snipers', desc: '2-Player Physics Duel', c: 'action', icon: '🔫', bg: 'linear-gradient(135deg,#7c2d12,#1e1b4b)', url: 'selenite/rooftopsnipers/index.html' },
       { id: 'supersmashbros', title: 'Smash Bros', desc: '3D Multiplayer Kart Battle', c: 'action', icon: '💥', bg: 'linear-gradient(135deg,#6d28d9,#311042)', url: 'selenite/supersmashbros/index.html' },
@@ -153,23 +157,20 @@
       { id: 'vex2', title: 'Vex 2', desc: 'Stickman Parkour Traps', c: 'action', icon: '🥷', bg: 'linear-gradient(135deg,#881337,#1e1b4b)', url: 'selenite/vex2/index.html' },
       { id: 'worldshardestgame', title: "World's Hardest Game", desc: 'Precision Maze Dodge', c: 'arcade', icon: '🟥', bg: 'linear-gradient(135deg,#b91c1c,#1e1b4b)', url: 'selenite/worldshardestgame/index.html' },
       { id: 'pool', title: '8 Ball Pool', desc: 'Classic Billiards Table', c: 'sports', icon: '🎱', bg: 'linear-gradient(135deg,#065f46,#0f172a)', url: 'selenite/pool/index.html' },
+      { id: 'cookieclicker', title: 'Cookie Clicker', desc: 'Idle Bakery Empire', c: 'arcade', icon: '🍪', bg: 'linear-gradient(135deg,#78350f,#1e1b4b)', url: 'selenite/cookieclicker/index.html' },
+      { id: 'adofai', title: 'ADOFAI', desc: 'Rhythm Orbit Challenge', c: 'arcade', icon: '🔥', bg: 'linear-gradient(135deg,#701a75,#2e1065)', url: 'selenite/adofai/index.html' },
       { id: 'ducklife1', title: 'Duck Life 1', desc: 'Train & Race Your Duck', c: 'arcade', icon: '🦆', bg: 'linear-gradient(135deg,#b45309,#1e1b4b)', url: 'selenite/ducklife1/index.html' },
       { id: 'ducklife2', title: 'Duck Life 2', desc: 'World Championship Racing', c: 'arcade', icon: '🦆', bg: 'linear-gradient(135deg,#9a3412,#1e1b4b)', url: 'selenite/ducklife2/index.html' },
       { id: 'ducklife3', title: 'Duck Life 3', desc: 'Evolution Duck Racing', c: 'arcade', icon: '🦆', bg: 'linear-gradient(135deg,#7c2d12,#1e1b4b)', url: 'selenite/ducklife3/index.html' },
       { id: 'basketbros', title: 'Basket Bros', desc: 'Fast-Paced Arcade Hoops', c: 'sports', icon: '🏀', bg: 'linear-gradient(135deg,#c2410c,#1e1b4b)', url: 'selenite/basketbros/index.html' },
-      { id: 'basketball-stars', title: 'Basketball Stars', desc: '1v1 & 2v2 Streetball', c: 'sports', icon: '⭐', bg: 'linear-gradient(135deg,#9a3412,#311042)', url: 'selenite/basketball-stars/index.html' },
-      { id: 'boxingrandom', title: 'Boxing Random', desc: '2-Player Physics Boxing', c: 'sports', icon: '🥊', bg: 'linear-gradient(135deg,#991b1b,#1e1b4b)', url: 'selenite/boxingrandom/index.html' },
       { id: 'achieveunlocked', title: 'Achievement Unlocked', desc: 'Elephant Trophy Platformer', c: 'arcade', icon: '🏆', bg: 'linear-gradient(135deg,#4338ca,#1e1b4b)', url: 'selenite/achieveunlocked/index.html' },
-      { id: 'drivemad', title: 'Drive Mad', desc: 'Monster Truck Stunt Tracks', c: 'action', icon: '🚙', bg: 'linear-gradient(135deg,#be123c,#1e1b4b)', url: 'selenite/drivemad/index.html' },
       { id: 'funnyballgame', title: 'Funny Ball Game', desc: 'Arcade Ball Physics', c: 'arcade', icon: '⚽', bg: 'linear-gradient(135deg,#0369a1,#0f172a)', url: 'selenite/funnyballgame/index.html' },
       { id: 'funnyshooter', title: 'Funny Shooter', desc: '3D Arena FPS Chaos', c: 'action', icon: '🔫', bg: 'linear-gradient(135deg,#7f1d1d,#1e1b4b)', url: 'selenite/funnyshooter/index.html' },
       { id: 'geometryrash', title: 'Geometry Rash', desc: 'Rhythm Dash Challenge', c: 'arcade', icon: '🔷', bg: 'linear-gradient(135deg,#1d4ed8,#1e1b4b)', url: 'selenite/geometryrash/index.html' },
       { id: 'offline-mc', title: 'Minecraft Classic', desc: 'Offline Block Sandbox', c: 'arcade', icon: '⛏️', bg: 'linear-gradient(135deg,#14532d,#0f172a)', url: 'selenite/offline-mc/index.html' },
       { id: 'pong', title: 'Pong', desc: 'Retro Arcade Paddle Duel', c: 'arcade', icon: '🏓', bg: 'linear-gradient(135deg,#312e81,#09090b)', url: 'selenite/pong/index.html' },
-      { id: 'retrobowlcollege', title: 'Retro Bowl College', desc: 'College Football Franchise', c: 'sports', icon: '🎓', bg: 'linear-gradient(135deg,#4c1d95,#1e1b4b)', url: 'selenite/retrobowlcollege/index.html' },
       { id: 'riddleschooltransfer', title: 'Riddle Transfer', desc: 'Point-and-Click Escape', c: 'arcade', icon: '🏫', bg: 'linear-gradient(135deg,#0f766e,#1e1b4b)', url: 'selenite/riddleschooltransfer/index.html' },
       { id: 'snake', title: 'Snake', desc: 'Classic Arcade Grower', c: 'arcade', icon: '🐍', bg: 'linear-gradient(135deg,#15803d,#0f172a)', url: 'selenite/snake/index.html' },
-      { id: 'snowrider3d', title: 'Snow Rider 3D', desc: 'Downhill Sledding Dodger', c: 'sports', icon: '🛷', bg: 'linear-gradient(135deg,#0284c7,#1e1b4b)', url: 'selenite/snowrider3d/index.html' },
       { id: 'yohoho', title: 'YoHoHo.io', desc: 'Pirate Battle Royale', c: 'action', icon: '🏴‍☠️', bg: 'linear-gradient(135deg,#881337,#1e1b4b)', url: 'selenite/yohoho/index.html' },
       { id: 'supermario64', title: 'Super Mario 64', desc: '3D Platformer Classic', c: 'arcade', icon: '🍄', bg: 'linear-gradient(135deg,#b91c1c,#1e3a8a)', url: 'selenite/supermario64/index.html' },
       { id: 'webretro', title: 'WebRetro', desc: 'Multi-Console Emulator', c: 'arcade', icon: '🕹️', bg: 'linear-gradient(135deg,#5b21b6,#0f172a)', url: 'selenite/webretro/index.html' },
@@ -180,6 +181,7 @@
   'geometrydash', 'crossyroad', 'drifthunters', 'soccerrandom', 'ducklife3',
   'basketbros', 'basketball-stars', 'boxingrandom', 'drivemad', 'offline-mc',
   'retrobowlcollege', 'snake', 'snowrider3d', 'yohoho', 'supermario64', 'rooftopsnipers'
+  'rooftopsnipers2'
     ];
 
     let curCat = 'all', curId = '', liked = JSON.parse(localStorage.getItem('nx_liked') || '[]');
